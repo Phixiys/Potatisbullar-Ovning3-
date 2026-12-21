@@ -22,12 +22,12 @@ internal class Program
 
     static void Main(string[] args)
     {
-        //ToDo implementera 
+        //ToDo implementera
         SeedProducts();
 
         bool running = true;
 
-       do
+        do
         {
             PrintMenu();
 
@@ -129,7 +129,7 @@ internal class Program
             Console.ReadKey();
             Console.Clear();
         }
-        while(running);
+        while (running);
     }
 
     static void PrintMenu()
@@ -153,37 +153,39 @@ internal class Program
 
     static void SeedProducts()
     {
-        // Exempel på hur du lägger till en produkt i dictionaryn:
-        // products["KAFFE"] = new Product("KAFFE", "Kaffe", 15.00m, 50);
-        //
-        // TODO:
-        // Lägg till minst 10 produkter i products-dictionaryn.
-        // Välj egna koder, namn, priser och lagersaldon.
-
-
+        products["KAFFE"] = new Product("KAFFE", "Kaffe", 15.00m, 50);
+        products["TE"] = new Product("TE", "Te", 12.00m, 40);
+        products["BUL"] = new Product("BUL", "Bulle", 18.00m, 30);
+        products["MCK"] = new Product("MCK", "Macka", 35.00m, 20);
+        products["JUICE"] = new Product("JUICE", "Juice", 22.00m, 25);
+        products["KAKA"] = new Product("KAKA", "Chokladkaka", 20.00m, 35);
+        products["FIKA"] = new Product("FIKA", "Fikabröd", 25.00m, 15);
+        products["MJOLK"] = new Product("MJOLK", "Mjölk", 14.00m, 60);
+        products["SODA"] = new Product("SODA", "Läsk", 16.00m, 45);
+        products["SALLAD"] = new Product("SALLAD", "Sallad", 55.00m, 10);
     }
 
     static void PrintProducts()
     {
         Console.WriteLine("=== Produkter ===");
-
-        // TODO:
-        // Loopa igenom dictionaryn products.
-        // Skriv ut varje produkt.
-        // Räkna även ut totalt lagervärde.
-        // Lagervärde för en produkt:
-        // product.Price * product.Stock
+        decimal totalValue = 0;
+        foreach (KeyValuePair<string, Product> pair in products)
+        {
+            Console.WriteLine(pair.Value);
+            totalValue += pair.Value.Price * pair.Value.Stock;
+        }
+        Console.WriteLine($"Totalt lagervärde: {totalValue} kr");
 
 
         // Fråga:
         // Varför passar Dictionary bra för ett produktregister?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: Dictionary ger snabb uppslagning via unik nyckel (produktkoden) utan att man behöver loopa igenom alla produkter. Nycklarna är unika vilket passar ett register.");
     }
 
     static void FindProduct()
     {
         Console.Write("Ange produktkod: ");
-        
+
 
         // TODO:
         // Hämta produktens code
@@ -202,7 +204,7 @@ internal class Program
     static void AddProduct()
     {
         Console.WriteLine("TODO: Implementera AddProduct.");
-      
+
         // TODO:
         // Läs in produktkod.
         // Gör produktkoden till stora bokstäver med .ToUpper().
@@ -228,7 +230,7 @@ internal class Program
         // Läs in nytt lagersaldo från användaren.
         // Validera
         // Ändra produktens Stock. Validera även i product
-        // 
+        //
         // Logga ändringen.
 
     }
@@ -286,7 +288,7 @@ internal class Program
     static void AddCustomerToQueue()
     {
         Console.WriteLine("TODO: Implementera AddCustomerToQueue.");
-        
+
         // TODO:
         // Läs in kundens namn (använd InputHelpers.ReadString).
         // Skapa ett Customer-objekt med namnet.
@@ -302,7 +304,7 @@ internal class Program
     static void ServeNextCustomer()
     {
         Console.WriteLine("TODO: Implementera ServeNextCustomer.");
-        
+
         // TODO:
         // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
         // Om den inte är tom:
@@ -588,7 +590,7 @@ internal class Program
             Console.WriteLine("Strängen är INTE välformad.");
         }
 
-        
+
     }
 
     static bool CheckParentheses(string text)
