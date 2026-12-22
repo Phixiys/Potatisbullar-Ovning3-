@@ -195,7 +195,7 @@ internal class Program
 
         // Fråga:
         // Varför är TryGetValue bättre än att skriva products[code] direkt?
-        Console.WriteLine("Svar: Dictionary ger snabb uppslagning via unik nyckel (produktkoden) utan att man behöver loopa igenom alla produkter. Nycklarna är unika, vilket passar ett register.");
+        Console.WriteLine("Svar: products[code] kastar KeyNotFoundException om nyckeln saknas. TryGetValue returnerar false istället, och uppslagningen och kontrollen görs i ett enda steg (en sökning, ingen krasch).");
     }
 
     static void AddProduct()
