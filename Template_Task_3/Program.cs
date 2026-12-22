@@ -184,21 +184,18 @@ internal class Program
 
     static void FindProduct()
     {
-        Console.Write("Ange produktkod: ");
+        Console.WriteLine("Ange produktkod: ");
+        string code = ReadLine.ToUpper();
 
+        if (products.TryGetValue(code, out Product? product))
+            Console.WriteLine(product);
+        else
+            Console.WriteLine($"Ingen produkt med kod {code} hittades");
 
-        // TODO:
-        // Hämta produktens code
-        // Gör koden till stora bokstäver med .ToUpper()
-        // Slå upp produkten med TryGetValue
-        // Om produkten finns, skriv ut den.
-        // Om produkten saknas, skriv ett felmeddelande.
-
-        Console.WriteLine("TODO: Implementera FindProduct.");
 
         // Fråga:
         // Varför är TryGetValue bättre än att skriva products[code] direkt?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: Dictionary ger snabb uppslagning via unik nyckel (produktkoden) utan att man behöver loopa igenom alla produkter. Nycklarna är unika, vilket passar ett register.");
     }
 
     static void AddProduct()
