@@ -305,20 +305,14 @@ internal class Program
     static void PrintCustomerQueue()
     {
         Console.WriteLine("=== Kundkö ===");
-
-        // TODO:
-        // Om customerQueue är tom, skriv att kön är tom.
-        // Annars: loopa igenom customerQueue med en räknare.
-        // Skriv ut platsnummer, namn och tidsstämpel för varje kund.
-        //
-        // Exempel:
-        // 1. Kalle (2026-05-26 10:01)
-        // 2. Greta (2026-05-26 10:02)
-        // 3. Stina (2026-05-26 10:03)
-        //
-        // Tips: foreach fungerar på Queue utan att ta bort elementen.
-
-        Console.WriteLine("TODO: Implementera PrintCustomerQueue.");
+        if (customerQueue.Count == 0)
+        {
+            Console.WriteLine("Kön är tom.");
+            return;
+        }
+        int i = 1;
+        foreach (Customer c in customerQueue)
+            Console.WriteLine($"{i++}. {c}");
     }
 
     #endregion
