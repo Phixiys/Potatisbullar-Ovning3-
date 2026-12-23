@@ -225,14 +225,14 @@ internal class Program
         Console.Write("Ange produktkod");
         string code = ReadLine.ToUpper();
 
-        if ( !products.TryGetValue(code, out Product? product) )
+        if (!products.TryGetValue(code, out Product? product))
         {
             Console.WriteLine("Produkten finns inte.");
             return;
         }
 
         int newStock = InputHelpers.ReadInt("Nytt lagersaldo: ");
-        if ( newStock < 0 )
+        if (newStock < 0)
         {
             Console.WriteLine("Saldot kan inte vara negativt!");
             return;
@@ -246,20 +246,22 @@ internal class Program
 
     static decimal GetPriceBetter(string code)
     {
-        // TODO:
-        // Skriv om GetPriceBad med en lokal Dictionary istället för if/else.
-        // Samma fyra produkter och priser som i GetPriceBad ska finnas.
-        // Använd TryGetValue för att slå upp priset.
-        // Returnera priset om koden finns, annars -1.
-        //
-        // Jämför sedan de två metoderna — vad händer om du behöver lägga till
-        // en femte produkt? Vilken metod är enklare att utöka?
+        Dictionary<string, decimal> prices = new()
+        {
+            ["KAF"] = 15,
+            ["TE"] = 12,
+            ["BUL"] = 18,
+            ["MCK"] = 35
+        };
 
-        // Fråga:
-        // Varför är Dictionary-lösningen bättre än många if/else-satser?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        decimal price = prices.TryGetValue(code, out decimal p) ? p : -1;
+        Console.WriteLine(price == -1 ? "Okänd produktkod." : $"Pris: {price} kr");
+        return price;
 
-        return -1;
+        /* För en femte produkt lägger man bara till en rad i dictionaryn, medan if/else kräver en ny gren.
+        Dictionary är kortare, tydligare och snabbare
+        (uppslagning direkt via nyckel istället för att testa ett villkor i taget). */
+
     }
 
     #endregion
