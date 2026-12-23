@@ -222,40 +222,26 @@ internal class Program
 
     static void ChangeStock()
     {
-        Console.WriteLine("TODO: Implementera ChangeStock.");
-        // TODO:
-        // Läs in produktkod.
-        // Slå upp produkten med TryGetValue.
-        // Läs in nytt lagersaldo från användaren.
-        // Validera
-        // Ändra produktens Stock. Validera även i product
-        //
-        // Logga ändringen.
+        Console.Write("Ange produktkod");
+        string code = ReadLine.ToUpper();
 
-    }
+        if ( !products.TryGetValue(code, out Product? product) )
+        {
+            Console.WriteLine("Produkten finns inte.");
+            return;
+        }
 
-    static decimal GetPriceBad(string code)
-    {
-        if (code == "KAF")
+        int newStock = InputHelpers.ReadInt("Nytt lagersaldo: ");
+        if ( newStock < 0 )
         {
-            return 15;
+            Console.WriteLine("Saldot kan inte vara negativt!");
+            return;
         }
-        else if (code == "TE")
-        {
-            return 12;
-        }
-        else if (code == "BUL")
-        {
-            return 18;
-        }
-        else if (code == "MCK")
-        {
-            return 35;
-        }
-        else
-        {
-            return -1;
-        }
+
+        int old = product.Stock;
+        product.Stock = newStock;
+        logMessages.Add($"Lagersaldo för {code} ändrat från {old} till {newStock}");
+        Console.WriteLine("Lagersaldo uppdaterat");
     }
 
     static decimal GetPriceBetter(string code)
