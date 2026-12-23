@@ -179,7 +179,9 @@ internal class Program
 
         // Fråga:
         // Varför passar Dictionary bra för ett produktregister?
-        Console.WriteLine("Svar: Dictionary ger snabb uppslagning via unik nyckel (produktkoden) utan att man behöver loopa igenom alla produkter. Nycklarna är unika vilket passar ett register.");
+        // Svar: Dictionary ger snabb uppslagning via unik nyckel (produktkoden)
+        // utan att man behöver loopa igenom alla produkter.
+        // Nycklarna är unika vilket passar ett register.
     }
 
     static void FindProduct()
@@ -195,7 +197,9 @@ internal class Program
 
         // Fråga:
         // Varför är TryGetValue bättre än att skriva products[code] direkt?
-        Console.WriteLine("Svar: products[code] kastar KeyNotFoundException om nyckeln saknas. TryGetValue returnerar false istället, och uppslagningen och kontrollen görs i ett enda steg (en sökning, ingen krasch).");
+        // Svar: products[code] kastar KeyNotFoundException om nyckeln saknas.
+        // TryGetValue returnerar false istället,
+        // och uppslagningen och kontrollen görs i ett enda steg (en sökning, ingen krasch).
     }
 
     static void AddProduct()
@@ -217,7 +221,7 @@ internal class Program
 
         // Fråga:
         // Vad är nyckeln och vad är värdet i products?
-        Console.WriteLine("Svar: Nyckeln är produktkoden (string), värdet är Product-objektet.");
+        // Svar: Nyckeln är produktkoden (string), värdet är Product-objektet.
     }
 
     static void ChangeStock()
@@ -258,9 +262,9 @@ internal class Program
         Console.WriteLine(price == -1 ? "Okänd produktkod." : $"Pris: {price} kr");
         return price;
 
-        /* För en femte produkt lägger man bara till en rad i dictionaryn, medan if/else kräver en ny gren.
-        Dictionary är kortare, tydligare och snabbare
-        (uppslagning direkt via nyckel istället för att testa ett villkor i taget). */
+        // Svar: För en femte produkt lägger man bara till en rad i dictionaryn, medan
+        // if/else kräver en ny gren. Dictionary är kortare, tydligare och snabbare
+        // (uppslagning direkt via nyckel istället för att testa ett villkor i taget).
 
     }
 
@@ -274,18 +278,12 @@ internal class Program
 
     static void AddCustomerToQueue()
     {
-        Console.WriteLine("TODO: Implementera AddCustomerToQueue.");
+        string name = InputHelpers.ReadString("Kundens namn: ");
+        customerQueue.Enqueue(new Customer(name));
+        Console.WriteLine($"{name} lades till på plats {customerQueue.Count}.");
+        logMessages.Add($"Kund i kö: {name}");
 
-        // TODO:
-        // Läs in kundens namn (använd InputHelpers.ReadString).
-        // Skapa ett Customer-objekt med namnet.
-        // Lägg kunden i customerQueue med Enqueue.
-        // Skriv ut att kunden lagts till och vilken plats i kön de har.
-        // Lägg till ett loggmeddelande i logMessages.
-
-        // Fråga:
-        // Vad betyder FIFO?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        // Svar: FIFO = First In, First Out. Den som kom först blir betjänad först.
     }
 
     static void ServeNextCustomer()
