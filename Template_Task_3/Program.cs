@@ -288,18 +288,18 @@ internal class Program
 
     static void ServeNextCustomer()
     {
-        Console.WriteLine("TODO: Implementera ServeNextCustomer.");
+        if (customerQueue.Count == 0)
+        {
+            Console.WriteLine("Kön är tom.");
+            return;
+        }
+        Customer c = customerQueue.Dequeue();
+        Console.WriteLine($"Betjänar {c.Name}.");
+        logMessages.Add($"Betjänade {c.Name}");
 
-        // TODO:
-        // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
-        // Om den inte är tom:
-        // Använd Dequeue för att ta bort och hämta den första kunden.
-        // Skriv ut vilken kund som blev betjänad.
-        // Lägg till ett loggmeddelande i logMessages.
-
-        // Fråga:
-        // Varför passar Queue bättre än Stack för en kundkö?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        // Svar: En kö ska vara rättvis (först till kvarn). En Stack är LIFO, så den
+        // sist ankomne skulle betjänas först och de som väntat längst skulle aldrig komma
+        // till.
     }
 
     static void PrintCustomerQueue()
