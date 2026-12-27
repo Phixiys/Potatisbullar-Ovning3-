@@ -379,11 +379,10 @@ internal class Program
     static void ReverseTextLab()
     {
         Console.WriteLine("=== Stack-labb: vänd text ===");
-        Console.WriteLine("TODO: Implementera ReverseTextLab.");
-
-        // TODO:
-        // Läs in en text från användaren.
-        // Skriv ut texten bakofram använd en lämplig collektion.
+        Console.Write("Skriv en text: ");
+        Stack<char> stack = new();
+        foreach (char c in ReadLine) stack.Push(c);
+        Console.WriteLine(new string(stack.ToArray()));
     }
 
     #endregion
@@ -397,16 +396,15 @@ internal class Program
     static void PrintLog()
     {
         Console.WriteLine("=== Logg ===");
+        if (logMessages.Count == 0)
+        {
+            Console.WriteLine("Inga loggmeddelanden finns.");
+            return;
+        }
+        foreach (string m in logMessages) Console.WriteLine(m);
 
-        // TODO:
-        // Om logMessages är tom, skriv "Inga loggmeddelanden finns."
-        // Annars: loopa igenom logMessages och skriv ut varje meddelande.
-
-        Console.WriteLine("TODO: Implementera PrintLog.");
-
-        // Fråga:
-        // Varför passar List bra för loggmeddelanden?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        // Svar: En List behåller ordningen (kronologiskt), växer dynamiskt och man
+        // behöver inte veta antalet i förväg. Man lägger bara till med Add.
     }
 
     static void ListLab()
