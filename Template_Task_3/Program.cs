@@ -482,23 +482,26 @@ internal class Program
         // TODO:
         // Skriv ut alla veckodagar med en for-loop.
         // Tips: använd weekdays.Length för att veta hur många element det finns.
+        for (int i = 0; i < weekdays.Length; i++) Console.WriteLine(weekdays[i]);
 
         // TODO:
         // Skriv ut alla veckodagar med foreach.
+        foreach (string day in weekdays) Console.WriteLine(day);
 
         Console.WriteLine("TODO: Implementera utskrifter i ArrayLab.");
 
         // Fråga 1:
         // När passar en array bättre än en List?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        // Svar: När antalet element är känt och fast. Arrayen är snabb, minnessnål och enkel.
 
         // Fråga 2:
         // Vad händer om du försöker skriva weekdays[5]?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        // Svar: Arrayen har index 0–4, så weekdays[5] kastar IndexOutOfRangeException.
 
         // Fråga 3:
         // Varför måste arrayens storlek anges från början?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        // Svar 3: Arrayen ligger som ett sammanhängande minnesblock. Storleken måste vara känd
+        // så att rätt mängd minne kan reserveras direkt, och den kan inte ändras efteråt.
     }
 
     #endregion
@@ -514,7 +517,7 @@ internal class Program
         Console.WriteLine("=== Dictionary-labb: räkna ord ===");
 
         Console.WriteLine("Skriv en mening:");
-        string text = ReadLine;
+        string text = Console.ReadLine() ?? "";
 
         //ToDo: Skriv koden för CountWords
         Dictionary<string, int> wordCounts = CountWords(text);
@@ -528,27 +531,33 @@ internal class Program
 
         // Fråga:
         // Varför passar Dictionary bra när vi ska räkna ord?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        // Svar: Varje ord kan vara en unik nyckel och antalet dess värde.
+        // Dictionary hittar en nyckel snabbt utan att söka igenom alla ord.
     }
 
     static Dictionary<string, int> CountWords(string text)
     {
-        Dictionary<string, int> wordCounts = new Dictionary<string, int>();
+        Dictionary<string, int> wordCounts = new(StringComparer.OrdinalIgnoreCase);
 
-        // TODO:
-        // Dela upp text i ord med string.Split.
-        // Separera på: mellanslag (ett eller flera), punkt, !, ?, :, ;
-        // Tips: string[] words = text.Split(new char[] { ' ', '.', '!', '?', ':', ';' },
-        //                                   StringSplitOptions.RemoveEmptyEntries);
-        //
-        // Loopa igenom orden.
-        // Gör varje ord till gemener med .ToLower() så att "Hej" och "hej" räknas som samma.
-        // Om ordet redan finns i wordCounts → öka värdet med 1.
-        // Annars → lägg till ordet med värdet 1.
+        char[] separators = { ' ', ',', '.', '!', '?', ';', ':' };
+        string[] words = text.Split(separators, StringSplitOptions.RemoveEmptyEntries);
+
+        foreach (string word in words)
+        {
+            if (wordCounts.ContainsKey(word))
+            {
+                wordCounts[word]++;
+            }
+            else
+            {
+                wordCounts[word] = 1;
+            }
+        }
+
 
         // Fråga:
         // Vad är nyckeln och vad är värdet i wordCounts?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        // Svar: Nyckeln är ordet (string), värdet är antalet förekomster (int).
 
         return wordCounts;
     }
@@ -590,22 +599,25 @@ internal class Program
 
     static bool CheckParentheses(string text)
     {
-        // TODO:
-        // Använd en Stack<char> och en Dictionary<char, char>.
-        //
-        // Tips Dictionary:
-        // Låt dictionaryn mappa varje stängande parentes till sin matchande öppnare.
-        // Det gör matchningskontrollen till en enkel uppslagning istället för flera if-satser.
-        //
-        // Tips Stack:
-        // Stacken håller reda på vilka öppnare du sett men ännu inte stängt.
-        // Tänk på vad LIFO innebär här — varför är det precis rätt egenskap för det här problemet?
-        //
-        // Fråga:
-        // Varför är Dictionary + Stack bättre än bara Stack med if/else för matchningen?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Dictionary<char, char> pairs = new() { [')'] = '(', [']'] = '[', ['}'] = '{' };
+        Stack<char> open = new();
 
-        return false;
+        foreach (char c in text)
+        {
+            if (c is '(' or '[' or '{')
+                open.Push(c);
+            else if (pairs.TryGetValue(c, out char expected))
+            {
+                if (open.Count == 0 || open.Pop() != expected)
+                    return false;
+            }
+        }
+        return open.Count == 0;
+
+
+        // Fråga: Varför är Dictionary + Stack bättre än bara Stack med if/else för matchningen?
+        // Svar: Stacken (LIFO) passar eftersom den senast öppnade parentesen måste stängas först.
+        // Dictionaryn ersätter tre if/else med en enda uppslagning, och det blir lätt att lägga till fler parentestyper.
     }
 
     // ============================================================
