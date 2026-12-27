@@ -671,31 +671,34 @@ internal class Program
 
         // Fråga 1:
         // Varför ändras inte number1 när number2 ändras?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        // Svar: int är en value type. "number2 = number1" kopierar värdet, så de är två oberoende variabler.
 
         // Fråga 2:
         // Varför ändras inte score1.Points när score2.Points ändras?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        // Svar: struct är också en value type. score2 är en egen kopia, så ändringen påverkar inte score1.
 
         // Fråga 3:
         // Varför ändras product1.Stock när product2.Stock ändras?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        // Svar: Product är en class. product2 = product1 kopierar bara referensen, så båda pekar på samma objekt på heapen
 
         // Fråga 4:
         // Är Product en value type eller reference type?
-        Console.WriteLine("Svar 4: TODO - skriv ditt svar här");
+        // Svar: Reference type (den är en class).
 
         // Fråga 5:
         // Vad ligger på heapen i Product-exemplet?
-        Console.WriteLine("Svar 5: TODO - skriv ditt svar här");
+        // Svar: Själva Product-objektet med dess fält (Code, Name, Price, Stock).
+        // Stackens variabler product1/product2 håller bara referensen.
 
         // Fråga 6:
         // Vad innebär det att två variabler kan peka på samma objekt?
-        Console.WriteLine("Svar 6: TODO - skriv ditt svar här");
+        // Svar: Att en ändring via en variabel syns via den andra, eftersom det bara finns ETT objekt.
+        // Objektet städas bort av GC först när ingen referens finns kvar.
 
         // Fråga 7:
         // Vad är skillnaden mellan stacken i minnet och Stack<T> som datastruktur?
-        Console.WriteLine("Svar 7: TODO - skriv ditt svar här");
+        // Svar: Stacken i minnet är den automatiska minnesytan för metodanrop och lokala value types.
+        // Stack<T> är en datastruktur (LIFO) som man använder i sin kod, och dess innehåll ligger på heapen.
     }
 
     #endregion
