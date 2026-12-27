@@ -362,19 +362,18 @@ internal class Program
 
     static void UndoLastSale()
     {
-        Console.WriteLine("TODO: Implementera UndoLastSale.");
+        if (saleHistory.Count == 0)
+        {
+            Console.WriteLine("Inget att ångra.");
+            return;
+        }
+        Sale sale = saleHistory.Pop();
+        if (products.TryGetValue(sale.ProductCode, out Product? product))
+            product.Stock++;
+        logMessages.Add($"Ångrade: {sale}");
+        Console.WriteLine($"Ångrade: {sale}");
 
-        // TODO:
-        // Kontrollera om saleHistory är tom — skriv meddelande om den är det.
-        // Om den inte är tom:
-        // Använd Pop för att hämta och ta bort senaste försäljningen.
-        // Slå upp produkten i products med försäljningens ProductCode.
-        // Öka produktens Stock med 1.
-        // Logga vad som ångrades i logMessages.
-
-        // Fråga:
-        // Vad betyder LIFO?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        // Svar: LIFO = Last In, First Out. Det som lades dit sist tas bort först.
     }
 
     static void ReverseTextLab()
