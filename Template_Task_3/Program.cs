@@ -325,26 +325,39 @@ internal class Program
 
     static void SellProduct()
     {
-        // TODO:
-        // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
-        // Använd Peek för att se vilken kund som står först (utan att ta bort dem).
-        // Läs in produktkod.
-        // Slå upp produkten med TryGetValue.
-        // Kontrollera att produkten finns i lager (Stock > 0).
-        // Minska produktens Stock med 1.
-        // Skapa ett Sale-objekt med produktinfo och kundens namn.
-        // Lägg Sale-objektet på saleHistory med Push.
-        // Lägg till ett loggmeddelande i logMessages.
-        //
-        // Extra:
-        // Bestäm om kunden ska tas bort från kön efter köp eller inte.
-        // Motivera ditt val i kommentar.
+        if (customerQueue.Count == 0)
+            {
+                Console.WriteLine("Ingen kund i kön.");
+                return;
+            }
+            Customer customer = customerQueue.Peek();
 
-        Console.WriteLine("TODO: Implementera SellProduct.");
+            Console.Write("Ange produktkod: ");
+            string code = ReadLine.ToUpper();
 
-        // Fråga:
-        // Varför sparar vi försäljningar i en Stack?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+            if (!products.TryGetValue(code, out Product? product))
+            {
+                Console.WriteLine("Produkten finns inte.");
+                return;
+            }
+            if (product.Stock <= 0)
+            {
+                Console.WriteLine("Slut i lager.");
+                return;
+            }
+
+            product.Stock--;
+            saleHistory.Push(new Sale(product.Code, product.Name, product.Price, customer.Name));
+            logMessages.Add($"{customer.Name} köpte {product.Name}");
+
+            // Kunden tas bort ur kön efter köpet. Då är kunden färdigbetjänad,
+            // och nästa i kön ska få sin tur.
+            customerQueue.Dequeue();
+
+            Console.WriteLine("Köp genomfört.");
+
+            // Svar: Det senaste köpet är det vi vill kunna ångra först. Stack är LIFO,
+            // och Pop ger då automatiskt den senaste försäljningen.
     }
 
     static void UndoLastSale()
