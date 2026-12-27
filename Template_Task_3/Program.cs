@@ -436,22 +436,28 @@ internal class Program
         // TODO:
         // Lägg till minst 4 egna varor med en loop.
         // Skriv ut hela listan.
+        foreach (string item in new[] { "Ägg", "Kaffe", "Pasta", "Tomat" })
+            shoppingList.Add(item);
+        foreach (string s in shoppingList) Console.WriteLine(s);
+        PrintListInfo(shoppingList, "Efter egna varor");
 
         // Fråga 1:
         // Vad betyder Count?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        // Svar: Count är antalet element som faktiskt finns i listan just nu.
 
         // Fråga 2:
         // Vad betyder Capacity?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        // Svar: Capacity är hur många element listans interna array ryms innan den måste
+        // bytas ut mot en större.
 
         // Fråga 3:
         // Varför ökar inte Capacity med exakt 1 varje gång?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        // Svar: Att allokera en ny array för varje Add vore slött. När arrayen är full
+        // dubblas Capacity (0 → 4 → 8 → 16 ...). Då räcker det med få omallokeringar.
 
         // Fråga 4:
         // Minskar Capacity automatiskt när element tas bort?
-        Console.WriteLine("Svar 4: TODO - skriv ditt svar här");
+        // Svar: Nej. Remove minskar Count men inte Capacity. (TrimExcess() kan krympa den.)
     }
 
     static void PrintListInfo(List<string> list, string message)
