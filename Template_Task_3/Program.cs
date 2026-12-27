@@ -734,13 +734,13 @@ internal class Program
         // TODO:
         // När du har implementerat metoderna nedan kan du avkommentera raderna.
 
-        // Console.WriteLine($"RecursiveEven({n}) = {RecursiveEven(n)}");
-        // Console.WriteLine($"IterativeEven({n}) = {IterativeEven(n)}");
-        // Console.WriteLine($"FactorialRecursive({n}) = {FactorialRecursive(n)}");
-        // Console.WriteLine($"SumRecursive({n}) = {SumRecursive(n)}");
-        // Console.WriteLine($"SumIterative({n}) = {SumIterative(n)}");
-        // Console.WriteLine($"FibonacciRecursive({n}) = {FibonacciRecursive(n)}");
-        // Console.WriteLine($"FibonacciIterative({n}) = {FibonacciIterative(n)}");
+        Console.WriteLine($"RecursiveEven({n}) = {RecursiveEven(n)}");
+        Console.WriteLine($"IterativeEven({n}) = {IterativeEven(n)}");
+        Console.WriteLine($"FactorialRecursive({n}) = {FactorialRecursive(n)}");
+        Console.WriteLine($"SumRecursive({n}) = {SumRecursive(n)}");
+        Console.WriteLine($"SumIterative({n}) = {SumIterative(n)}");
+        Console.WriteLine($"FibonacciRecursive({n}) = {FibonacciRecursive(n)}");
+        Console.WriteLine($"FibonacciIterative({n}) = {FibonacciIterative(n)}");
 
         Console.WriteLine();
         Console.WriteLine("Trace av rekursion:");
@@ -752,19 +752,21 @@ internal class Program
 
         // Fråga 1:
         // Vad är ett basfall?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        // Svar: Basfallet är det villkor där metoden slutar anropa sig själv och returnerar ett direkt värde.
 
         // Fråga 2:
         // Varför måste en rekursiv metod ha ett basfall?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        // Svar: Utan basfall anropar metoden sig själv i oändlighet tills stacken tar slut (StackOverflowException).
 
         // Fråga 3:
         // Vad händer på stacken när en metod anropar sig själv?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        // Svar: Varje anrop läggs som en ny ram överst på stacken och väntar på det nästa.
+        // När basfallet nås returnerar ramarna en efter en i omvänd ordning.
 
         // Fråga 4:
         // Vilken version är mest minnesvänlig: rekursion eller iteration? Varför?
-        Console.WriteLine("Svar 4: TODO - skriv ditt svar här");
+        // Svar: Iteration. En loop använder en enda stack-ram, medan rekursion använder en ram per anrop (djupet n).
+        // Fibonacci rekursivt är dessutom väldigt långsamt.
     }
 
     static int RecursiveOdd(int n)
@@ -784,87 +786,49 @@ internal class Program
 
     static int RecursiveEven(int n)
     {
-        // TODO:
-        // Om n <= 0, kasta ArgumentException med meddelandet "n måste vara större än 0."
-        // Om n == 1, returnera 2.
-        // Annars returnera RecursiveEven(n - 1) + 2.
-        //
-        // Exempel:
-        // RecursiveEven(1) = 2
-        // RecursiveEven(2) = 4
-        // RecursiveEven(3) = 6
-
-        return 0;
+        if (n <= 0) throw new ArgumentException("n måste vara större än 0.");
+            if (n == 1) return 2;
+            return RecursiveEven(n - 1) + 2;
     }
 
     static int IterativeEven(int n)
     {
-        // TODO:
-        // Om n <= 0, kasta ArgumentException.
-        // Använd en for-loop för att räkna fram det n:te jämna talet.
-        //
-        // Exempel:
-        // IterativeEven(1) = 2
-        // IterativeEven(2) = 4
-        // IterativeEven(3) = 6
-
-        return 0;
+        if (n <= 0) throw new ArgumentException("n måste vara större än 0.");
+        int result = 0;
+        for (int i = 0; i < n; i++) result += 2;
+        return result;
     }
 
     static int FactorialRecursive(int n)
     {
-        // TODO:
-        // Fakultet:
-        // 5! = 5 * 4 * 3 * 2 * 1 = 120
-        //
-        // Om n < 0, kasta ArgumentException.
-        // Om n == 0 eller n == 1, returnera 1.
-        // Annars returnera n * FactorialRecursive(n - 1).
-
-        return 0;
+        if (n < 0) throw new ArgumentException("n får inte vara negativt.");
+        if (n <= 1) return 1;
+        return n * FactorialRecursive(n - 1);
     }
 
-    static int SumRecursive(int n)
-    {
-        // TODO:
-        // Summera alla tal från 1 till n med rekursion.
-        //
-        // SumRecursive(5)
-        // = 5 + 4 + 3 + 2 + 1
-        // = 15
-
-        return 0;
-    }
+    static int SumRecursive(int n) => n <= 0 ? 0 : n + SumRecursive(n - 1);
 
     static int SumIterative(int n)
     {
-        // TODO:
-        // Summera alla tal från 1 till n med en loop.
-
-        return 0;
+        int sum = 0;
+        for (int i = 1; i <= n; i++) sum += i;
+        return sum;
     }
 
     static int FibonacciRecursive(int n)
     {
-        // TODO:
-        // Fibonacci:
-        // 0, 1, 1, 2, 3, 5, 8, 13 ...
-        //
-        // Om n < 0, kasta ArgumentException.
-        // Om n == 0, returnera 0.
-        // Om n == 1, returnera 1.
-        // Annars returnera FibonacciRecursive(n - 1) + FibonacciRecursive(n - 2).
-
-        return 0;
+        if (n < 0) throw new ArgumentException("n får inte vara negativt.");
+        if (n == 0) return 0;
+        if (n == 1) return 1;
+        return FibonacciRecursive(n - 1) + FibonacciRecursive(n - 2);
     }
 
     static int FibonacciIterative(int n)
     {
-        // TODO:
-        // Implementera Fibonacci med loop.
-        // Denna version ska vara mer minnesvänlig än den rekursiva.
-
-        return 0;
+        if (n < 0) throw new ArgumentException("n får inte vara negativt.");
+        int a = 0, b = 1;
+        for (int i = 0; i < n; i++) (a, b) = (b, a + b);
+        return a;
     }
 
     static int RecursiveOddWithTrace(int n)
@@ -887,16 +851,16 @@ internal class Program
     static int RecursiveOddWithDepth(int n, int depth)
     {
         string indentation = new string(' ', depth * 2);
-
         Console.WriteLine($"{indentation}RecursiveOddWithDepth({n})");
 
-        // TODO:
-        // Lägg till basfall: om n == 1, skriv ut med indrag att basfallet nåtts och returnera 1.
-        // Annars: anropa RecursiveOddWithDepth(n - 1, depth + 1) rekursivt.
-        // Spara resultatet, skriv ut med indrag vad metoden returnerar, och returnera resultatet.
-        // Jämför utskriften med RecursiveOddWithTrace — vad tillför indraget?
-
-        return 0;
+        if (n == 1)
+        {
+            Console.WriteLine($"{indentation}Basfall nått. Returnerar 1.");
+            return 1;
+        }
+        int result = RecursiveOddWithDepth(n - 1, depth + 1) + 2;
+        Console.WriteLine($"{indentation}returnerar {result}");
+        return result;
     }
 
     // ============================================================
@@ -905,16 +869,9 @@ internal class Program
 
     static void SaveLogToFile()
     {
-        // TODO:
-        // Kontrollera om logMessages är tom — skriv meddelande om den är det.
-        // Annars: spara alla loggmeddelanden till en fil som heter "logg.txt".
-        // Skriv ut hur många rader som sparades och var filen finns.
-        //
-        // Tips:
-        // File.WriteAllLines("logg.txt", logMessages);
-        // Console.WriteLine($"Sparade {logMessages.Count} rader till logg.txt");
-
-        Console.WriteLine("TODO: Implementera SaveLogToFile.");
+        if (logMessages.Count == 0) { Console.WriteLine("Loggen är tom."); return; }
+        File.WriteAllLines("logg.txt", logMessages);
+        Console.WriteLine($"Sparade {logMessages.Count} rader till {Path.GetFullPath("logg.txt")}");
     }
 
     #endregion
